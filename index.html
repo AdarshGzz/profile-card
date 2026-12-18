@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Read the saved theme before paint to prevent a theme flash. -->
+<script>
+try {
+  const saved = localStorage.getItem('profile-theme');
+  document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+} catch (_) {
+  document.documentElement.dataset.theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Adarsh Kumar Gupta — Software Engineer</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #e9e5dc;
+  --surface: #faf8f2;
+  --raised: #efede6;
+  --ink: #20201d;
+  --secondary: #514f48;
+  --muted: #625f56;
+  --line: #d2cfc5;
+  --accent: #a33d20;
+  --accent-text: #fffaf2;
+  --shadow: rgba(35, 32, 25, .08);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  color-scheme: dark;
+  --page: #151719; --surface: #1e2123; --raised: #282b2d;
+  --ink: #f1efe8; --secondary: #d2cfc6; --muted: #c0bdb4; --line: #44474a;
+  --accent: #f18a63; --accent-text: #241b17; --shadow: rgba(0, 0, 0, .18);
+}
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #151719;
+  --surface: #1e2123;
+  --raised: #282b2d;
+  --ink: #f1efe8;
+  --secondary: #d2cfc6;
+  --muted: #c0bdb4;
+  --line: #44474a;
+  --accent: #f18a63;
+  --accent-text: #241b17;
+  --shadow: rgba(0, 0, 0, .18);
+}
+* { box-sizing: border-box; }
+body {
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  background: var(--page);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+button { color: inherit; font: inherit; }
+.profile-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--secondary); font-weight: 600; text-decoration: none; text-underline-offset: 3px; }
+.profile-link:hover { color: var(--accent); text-decoration: underline; }
+.github-mark { width: 20px; height: 20px; fill: currentColor; flex: 0 0 auto; }
+main { width: min(100%, 880px); }
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  color: var(--secondary);
+  font-size: .875rem;
+}
+.theme {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+}
+.theme:hover { background: var(--raised); }
+.card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--surface);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+.card-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr);
+  gap: 40px;
+  padding: clamp(28px, 6vw, 56px);
+}
+.identity, .skills-block, .contact { min-width: 0; }
+.record {
+  margin: 0 0 20px;
+  color: var(--secondary);
+  font-size: .9rem;
+}
+h1 {
+  max-width: 12ch;
+  margin: 0;
+  font: 500 clamp(2.7rem, 7vw, 4.5rem)/1.02 "Newsreader", Georgia, serif;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.role { margin: 16px 0 12px; color: var(--secondary); font-size: clamp(1.1rem, 2.5vw, 1.35rem); font-weight: 500; }
+.bio { max-width: 42ch; margin: 0; color: var(--secondary); font-size: 1.05rem; line-height: 1.55; }
+.skills-block { align-self: center; padding-inline-start: 24px; border-inline-start: 1px solid var(--line); }
+.section-label { margin: 0 0 12px; font: 500 1.15rem/1.25 "Newsreader", Georgia, serif; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+  font-size: .95rem;
+  font-weight: 500;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out;
+}
+.skill:hover { background: var(--raised); border-color: var(--secondary); }
+.skill[aria-expanded="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-text); }
+.skill-panel {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--raised);
+  line-height: 1.5;
+}
+.skill-panel h2 { margin: 0 0 8px; font: 500 1.1rem/1.25 "Newsreader", Georgia, serif; }
+.skill-panel p { margin: 0 0 8px; color: var(--secondary); }
+.skill-panel p:last-child { margin-bottom: 0; }
+.contact {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.contact a { min-width: 0; color: var(--ink); font-weight: 600; text-decoration-thickness: .08em; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.contact a:hover { color: var(--accent); }
+.contact-note { min-width: 0; color: var(--secondary); font-size: .9rem; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.profile-link:focus-visible { border-radius: 3px; }
+.noscript-note { max-width: 60ch; margin: 16px auto 0; color: var(--secondary); text-align: center; }
+::selection { background: var(--accent); color: var(--accent-text); }
+[hidden] { display: none !important; }
+@media (max-width: 620px) {
+  body { padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  .card-layout { grid-template-columns: 1fr; gap: 32px; padding: 28px 24px; }
+  .record { margin-bottom: 20px; }
+  h1 { max-width: 12ch; font-size: clamp(2.5rem, 12vw, 3.5rem); }
+  .skills-block { padding: 0; border: 0; }
+  .contact { align-items: flex-start; flex-direction: column; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="topline">
+    <a class="profile-link" href="https://folio-theta-ten.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Adarsh Gzz portfolio">
+      <svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.62 5.25-5.11 5.53.4.35.75 1.03.75 2.08V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z"/></svg>
+      <span>@AdarshGzz</span>
+    </a>
+    <button class="theme" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
+  </div>
+  <article class="card" aria-labelledby="name">
+    <div class="card-layout">
+      <section class="identity">
+        <p class="record">Personal profile</p>
+        <h1 id="name">Adarsh Kumar Gupta</h1>
+        <p class="role">Software Engineer</p>
+        <p class="bio">I build web experiences from the interface through to the services behind them.</p>
+      </section>
+      <section class="skills-block" aria-labelledby="skills-title">
+        <h2 class="section-label" id="skills-title">Technical skills</h2>
+        <div class="skills" aria-label="Technical skills">
+          <button class="skill" type="button" aria-expanded="false" aria-controls="skill-detail" data-title="JavaScript" data-use="For building interactive web interfaces and practical browser tools." data-project="An accessible task board with live filters.">Javascript</button>
+          <button class="skill" type="button" aria-expanded="false" aria-controls="skill-detail" data-title="React" data-use="For composing reusable interface components and managing screen state." data-project="A searchable component library for a product team.">React</button>
+          <button class="skill" type="button" aria-expanded="false" aria-controls="skill-detail" data-title="Node.js" data-use="For building web APIs and connecting interfaces to data services." data-project="A notes API with request validation.">Nodejs</button>
+          <button class="skill" type="button" aria-expanded="false" aria-controls="skill-detail" data-title="Python" data-use="For writing application logic, automation, and data processing." data-project="A small data-cleanup utility for importing records.">Python</button>
+          <button class="skill" type="button" aria-expanded="false" aria-controls="skill-detail" data-title="FastAPI" data-use="For creating typed Python APIs with clear request and response schemas." data-project="A validation-backed JSON API for a web application.">FastAPI</button>
+        </div>
+        <section class="skill-panel" id="skill-detail" aria-live="polite" hidden>
+          <h2 id="detail-title"></h2><p id="detail-use"></p><p><strong>Example:</strong> <span id="detail-project"></span></p>
+        </section>
+      </section>
+      <footer class="contact">
+        <a href="mailto:itsadarshofficial1@gmail.com">itsadarshofficial1@gmail.com</a>
+        <span class="contact-note">Email for enquiries</span>
+      </footer>
+    </div>
+  </article>
+</main>
+<noscript><p class="noscript-note">JavaScript is off. Contact details and the profile summary are still available.</p></noscript>
+<script>
+const root = document.documentElement;
+const toggle = document.querySelector('#themeToggle');
+function syncThemeButton() {
+  const dark = root.dataset.theme === 'dark';
+  toggle.textContent = dark ? 'Light mode' : 'Dark mode';
+  toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+  toggle.setAttribute('aria-pressed', String(dark));
+}
+syncThemeButton();
+toggle.addEventListener('click', () => {
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = next;
+  syncThemeButton();
+  try { localStorage.setItem('profile-theme', next); } catch (_) { /* Keep the current visit usable if storage is blocked. */ }
+});
+const chips = [...document.querySelectorAll('.skill')];
+const panel = document.querySelector('#skill-detail');
+chips.forEach(chip => chip.addEventListener('click', () => {
+  const wasOpen = chip.getAttribute('aria-expanded') === 'true';
+  chips.forEach(item => item.setAttribute('aria-expanded', 'false'));
+  if (wasOpen) { panel.hidden = true; return; }
+  chip.setAttribute('aria-expanded', 'true');
+  document.querySelector('#detail-title').textContent = chip.dataset.title;
+  document.querySelector('#detail-use').textContent = chip.dataset.use;
+  document.querySelector('#detail-project').textContent = chip.dataset.project;
+  panel.hidden = false;
+}));
+</script>
+</body>
+</html>
